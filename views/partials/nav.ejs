@@ -1,0 +1,20 @@
+<nav class="nav">
+    <span class="logo">Skill Swap</span>
+
+    <a href="/" class="<%= currentPage === '/' ? 'active' : '' %>">Home</a>
+    <a href="/users" class="<%= currentPage === '/users' ? 'active' : '' %>">Users</a>
+    <a href="/skills" class="<%= currentPage === '/skills' ? 'active' : '' %>">Skills</a>
+    <a href="/user-skills" class="<%= currentPage === '/user-skills' ? 'active' : '' %>">User Skills</a>
+    <a href="/skill-requests" class="<%= currentPage === '/skill-requests' ? 'active' : '' %>">Requests</a>
+    <a href="/matches" class="<%= currentPage === '/matches' ? 'active' : '' %>">Matches</a>
+    <a href="/sessions" class="<%= currentPage === '/sessions' ? 'active' : '' %>">Sessions</a>
+    <a href="/reviews" class="<%= currentPage === '/reviews' ? 'active' : '' %>">Reviews</a>
+
+    <% if (isLoggedIn) { %>
+        <form action="/logout" method="POST">
+            <button type="submit">Log Out</button>
+        </form>
+    <% } else { %>
+        <a href="/login" class="button<%= currentPage === '/login' ? ' active' : '' %>">Log In</a>
+    <% } %>
+</nav>

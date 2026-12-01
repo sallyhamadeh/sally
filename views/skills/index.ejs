@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/skills' }) %>
+
+    <main class="container">
+        <h1>Available Skills</h1>
+
+        <p>
+            Explore the skills users can offer and learn through the Skill Swap Platform.
+        </p>
+
+        <a href="/skills/new" class="button">Add New Skill</a>
+
+        <% if (skills.length === 0) { %>
+            <p>No skills found.</p>
+            <p>Add a skill to get started with skill swapping.</p>
+        <% } else { %>
+            <div class="grid">
+                <% skills.forEach(skill => { %>
+                    <div class="card">
+                        <h2><%= skill.name %></h2>
+
+                        <p>
+                            <strong>Description:</strong>
+                            <%= skill.description || 'No description available.' %>
+                        </p>
+
+                        <p>
+                            <a href="/skills/<%= skill.skill_id %>">
+                                View Details
+                            </a>
+                        </p>
+
+                        <% if (skill.creator_id && Number(skill.creator_id) === Number(currentUserId)) { %>
+                            <p>
+                                <a href="/skills/<%= skill.skill_id %>/edit">Edit Skill</a>
+                            </p>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

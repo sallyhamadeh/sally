@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Details - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/matches' }) %>
+
+    <main class="container matches-page">
+        <h1>Match Details</h1>
+
+        <section class="card match-search" aria-labelledby="match-heading">
+            <div class="match-card-header">
+                <h2 id="match-heading">Match #<%= match.match_id %></h2>
+
+                <span
+                    class="match-status-badge"
+                    data-status="<%= match.status %>"
+                ><%= match.status %></span>
+            </div>
+
+            <p><strong>Requester ID:</strong> <%= match.requester_id %></p>
+            <p><strong>Partner ID:</strong> <%= match.partner_id %></p>
+            <p><strong>Requested Skill ID:</strong> <%= match.requested_skill_id %></p>
+            <p><strong>Offered Skill ID:</strong> <%= match.offered_skill_id %></p>
+        </section>
+
+        <% if (preparation) { %>
+            <section class="my-matches" aria-labelledby="prepare-heading">
+                <h2 id="prepare-heading">Prepare for Your Swap</h2>
+                <p>Find books from Crossref for either skill.</p>
+
+                <div class="grid">
+                    <% const bookSearches = [
+                        { role: 'learn', heading: 'You Learn', skillName: preparation.learningSkillName, button: 'Find Books to Learn' },
+                        { role: 'teach', heading: 'You Teach', skillName: preparation.teachingSkillName, button: 'Find Books to Teach' }
+                    ]; %>
+
+                    <% for (const search of bookSearches) { %>
+                        <section class="card" data-book-search aria-labelledby="prepare-<%= search.role %>">
+                            <h3 id="prepare-<%= search.role %>"><%= search.heading %></h3>
+                            <p><%= search.skillName %></p>
+
+                            <% if (search.role === 'teach' && preparation.partnerLearningGoal) { %>
+                                <p><strong>What Your Partner Wants to Work On</strong></p>
+                                <p class="match-learning-goal"><%= preparation.partnerLearningGoal %></p>
+                            <% } %>
+
+                            <button
+                                type="button"
+                                data-resources-url="/api/matches/<%= match.match_id %>/resources?role=<%= search.role %>"
+                                aria-controls="match-books-<%= search.role %>"
+                            >
+                                <%= search.button %>
+                            </button>
+
+                            <p data-book-status role="status"></p>
+                            <ul id="match-books-<%= search.role %>" data-book-list hidden></ul>
+                        </section>
+                    <% } %>
+                </div>
+
+                <p>
+                    <a
+                        href="/sessions/new?match_id=<%= match.match_id %>"
+                        class="button match-button--primary"
+                    >
+                        Schedule a Session
+                    </a>
+                </p>
+            </section>
+        <% } %>
+
+        <p>
+            <a href="/matches" class="match-details-link">Back to Matches</a>
+        </p>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <% if (preparation) { %>
+        <script src="/js/match-resources.js" defer></script>
+    <% } %>
+</body>
+</html>

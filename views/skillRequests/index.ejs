@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Requests - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/skill-requests' }) %>
+
+    <main class="container">
+        <h1>Skill Requests</h1>
+
+        <p>
+            View and manage skill requests submitted by users who want to learn new skills.
+        </p>
+
+        <a href="/skill-requests/new" class="button">Add Request</a>
+
+        <% if (skillRequests.length === 0) { %>
+            <p>No skill requests found.</p>
+            <p>Create a request to get started with learning a new skill.</p>
+        <% } else { %>
+            <div class="grid">
+                <% skillRequests.forEach(skillRequest => { %>
+                    <div class="card">
+                        <h2>Request #<%= skillRequest.request_id %></h2>
+
+                        <p>
+                            <strong>User ID:</strong>
+                            <%= skillRequest.user_id %>
+                        </p>
+
+                        <p>
+                            <strong>Skill ID:</strong>
+                            <%= skillRequest.skill_id %>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <%= skillRequest.status %>
+                        </p>
+
+                        <p>
+                            <a href="/skill-requests/<%= skillRequest.request_id %>">
+                                View Details
+                            </a>
+                        </p>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

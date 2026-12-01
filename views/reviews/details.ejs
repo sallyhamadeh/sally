@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/reviews' }) %>
+
+    <div class="container">
+        <h1>Review Details</h1>
+
+        <div class="card">
+            <p><strong>Review ID:</strong> <%= review.review_id %></p>
+            <p><strong>Session ID:</strong> <%= review.session_id %></p>
+            <p><strong>Reviewer ID:</strong> <%= review.reviewer_id %></p>
+            <p><strong>Rating:</strong> <%= review.rating %>/5</p>
+            <p><strong>Comment:</strong> <%= review.comment || 'No comment provided.' %></p>
+            <p><strong>Created At:</strong> <%= review.created_at %></p>
+
+            <a href="/reviews" class="button">Back to Reviews</a>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

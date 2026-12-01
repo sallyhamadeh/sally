@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule a Session - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/sessions' }) %>
+
+    <main class="container">
+        <h1>Schedule a Skill-Swap Session</h1>
+
+        <p>Choose an accepted match and select a date and time for the session.</p>
+
+        <% if (acceptedMatches.length === 0) { %>
+            <p>
+                No accepted matches are available for scheduling a session.
+                A match must be accepted before a session can be created.
+            </p>
+
+            <a href="/matches">View Matches</a>
+            <br>
+            <a href="/sessions">Back to Sessions</a>
+        <% } else { %>
+            <form action="/sessions" method="POST" class="form" data-validate>
+                <label for="match_id">Accepted Match</label>
+                <select id="match_id" name="match_id" required>
+                    <option value="">Select an accepted match</option>
+
+                    <% acceptedMatches.forEach(match => { %>
+                        <option
+                            value="<%= match.match_id %>"
+                            <% if (Number(match.match_id) === selectedMatchId) { %>selected<% } %>
+                        >
+                            Match #<%= match.match_id %>
+                            — Requester #<%= match.requester_id %>
+                            and Partner #<%= match.partner_id %>
+                        </option>
+                    <% }) %>
+                </select>
+
+                <label for="session_date">Session Date and Time</label>
+                <input
+                    type="datetime-local"
+                    id="session_date"
+                    name="session_date"
+                    required
+                >
+
+                <label for="notes">Notes (optional)</label>
+                <textarea
+                    id="notes"
+                    name="notes"
+                    rows="4"
+                    placeholder="Add any notes about the session"
+                ></textarea>
+
+                <button type="submit">Schedule Session</button>
+                <a href="/sessions">Cancel</a>
+            </form>
+        <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/form-validation.js" defer></script>
+</body>
+</html>

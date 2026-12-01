@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Review - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/reviews' }) %>
+
+    <main class="container">
+        <h1>Write a Review</h1>
+        <p>Share your feedback about a completed skill-swap session.</p>
+
+        <% if (completedSessions.length === 0) { %>
+            <p>You don’t have any completed sessions to review yet.</p>
+            <a href="/reviews">Back to Reviews</a>
+        <% } else { %>
+            <form action="/reviews" method="POST" class="form" data-validate>
+                <label for="session_id">Completed Session</label>
+                <select id="session_id" name="session_id" required>
+                    <option value="">Select a completed session</option>
+
+                    <% completedSessions.forEach(session => { %>
+                        <option
+                            value="<%= session.session_id %>"
+                            <% if (Number(session.session_id) === selectedSessionId) { %>selected<% } %>
+                        >
+                            Session #<%= session.session_id %>
+                        </option>
+                    <% }) %>
+                </select>
+
+                <label for="rating">Rating</label>
+                <select id="rating" name="rating" required>
+                    <option value="">Select a rating</option>
+                    <option value="1">1 - Poor</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="3">3 - Good</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+
+                <label for="comment">Comment (optional)</label>
+                <textarea
+                    id="comment"
+                    name="comment"
+                    rows="4"
+                    placeholder="Share your experience"
+                ></textarea>
+
+                <button type="submit">Submit Review</button>
+                <a href="/reviews">Cancel</a>
+            </form>
+        <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/form-validation.js" defer></script>
+</body>
+</html>

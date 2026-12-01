@@ -1,0 +1,47 @@
+<article class="card match-card" data-match-card>
+    <div class="match-card-header">
+        <h3><%= match.partnerName %></h3>
+
+        <span
+            class="match-status-badge"
+            data-match-status
+            data-status="<%= match.status %>"
+        ><%= match.status %></span>
+    </div>
+
+    <p class="match-skill">
+        <strong>You Learn:</strong> <%= match.learningSkillName %>
+    </p>
+
+    <p class="match-skill">
+        <strong>You Teach:</strong> <%= match.teachingSkillName %>
+    </p>
+
+    <p class="match-direction">
+        <%= match.isOutgoing ? 'Sent by You' : 'Received by You' %>
+    </p>
+
+    <a href="/matches/<%= match.matchId %>" class="match-details-link">
+        View Details
+    </a>
+
+    <% if (match.needsResponse) { %>
+        <form
+            class="match-response-form"
+            data-match-action="respond"
+            data-match-id="<%= match.matchId %>"
+        >
+            <div class="match-response-buttons">
+                <button type="submit" value="accept" class="button match-button--accept">
+                    Accept Match
+                </button>
+
+                <button type="submit" value="reject" class="button match-button--reject">
+                    Reject Match
+                </button>
+            </div>
+
+            <p data-action-status role="status"></p>
+        </form>
+    <% } %>
+</article>

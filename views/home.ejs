@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/nav', { currentPage: '/' }) %>
+
+    <main class="container">
+        <section class="card home-card">
+            <h1>Welcome to Skill Swap Platform</h1>
+
+            <p>
+                Share your skills, learn from other students,
+                and exchange knowledge through peer-to-peer learning.
+            </p>
+
+            <p>
+                Find a skill you want to learn, offer a skill you know,
+                and connect with students who can exchange knowledge with you.
+            </p>
+
+            <div class="home-links">
+                <a href="/users" class="button">View Users</a>
+                <a href="/skills" class="button">Explore Skills</a>
+                <a href="/skill-requests" class="button">View Requests</a>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

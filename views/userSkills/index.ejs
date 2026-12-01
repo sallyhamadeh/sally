@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Skills - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/user-skills' }) %>
+
+    <main class="container">
+        <h1>User Skills</h1>
+
+        <p>
+            View the skills users offer and their current experience levels.
+        </p>
+
+        <a href="/user-skills/new" class="button">Add My Skill</a>
+        <p id="offered-skill-action-message" role="status" hidden></p>
+        <p id="offered-skills-empty" <% if (userSkills.length > 0) { %>hidden<% } %>>No user skills found.</p>
+
+        <% if (userSkills.length > 0) { %>
+            <div class="grid">
+                <% userSkills.forEach(userSkill => { %>
+                    <div class="card">
+                        <h2>
+                            <%= (users.find(user =>
+                                Number(user.user_id) === Number(userSkill.user_id)
+                            ) || {}).name || 'Unknown User' %>
+                        </h2>
+
+                        <p>
+                            <strong>Skill:</strong>
+                            <%= (skills.find(skill =>
+                                Number(skill.skill_id) === Number(userSkill.skill_id)
+                            ) || {}).name || 'Unknown Skill' %>
+                        </p>
+
+                        <p>
+                            <strong>Level:</strong>
+                            <%= userSkill.level %>
+                        </p>
+
+                        <p>
+                            <a href="/user-skills/<%= userSkill.user_id %>">
+                                View User's Skills
+                            </a>
+                        </p>
+
+                        <% if (Number(userSkill.user_id) === Number(currentUserId)) { %>
+                            <form
+                                action="/user-skills/<%= userSkill.user_skill_id %>/delete"
+                                method="POST"
+                                data-remove-url="/api/user-skills/<%= userSkill.user_skill_id %>"
+                            >
+                                <button type="submit" class="button button--danger">Remove Skill</button>
+                            </form>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/user-skill-actions.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Skill Swap</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/form-validation.js" defer></script>
+    <script src="/js/login.js" defer></script>
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-panel" aria-labelledby="login-heading">
+            <div class="login-card">
+                <p class="login-wordmark">Skill Swap</p>
+                <h1 id="login-heading">Log In to Skill Swap</h1>
+
+                <form action="/login" method="POST" class="form login-form" data-validate>
+                    <% if (error) { %>
+                        <p class="error" role="alert"><%= error %></p>
+                    <% } %>
+
+                    <% if (registered) { %>
+                        <p class="success" role="status">Account created. Log in to get started.</p>
+                    <% } %>
+
+                    <div class="login-field">
+                        <label for="email">Email</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            value="<%= email %>"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">Password</label>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <label class="login-password-toggle" id="password-toggle" hidden>
+                        <input type="checkbox" id="show-password" aria-controls="password">
+                        <span>Show Password</span>
+                    </label>
+
+                    <button type="submit" class="button login-submit">Log In</button>
+                </form>
+
+                <p class="login-alternate">
+                    <span>New to Skill Swap?</span>
+                    <a href="/signup" class="button button--secondary">Sign Up</a>
+                </p>
+            </div>
+        </section>
+
+        <div class="login-photo">
+            <img src="/images/skillswap-students.png" alt="">
+        </div>
+    </main>
+</body>
+</html>

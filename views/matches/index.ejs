@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matches - SkillSwap</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/matches' }) %>
+
+    <main class="container matches-page">
+        <header class="matches-section-header match-page-header">
+            <h1>Matches</h1>
+
+            <form id="find-matches-form" class="form match-search-form">
+                <button type="submit" class="button match-button--primary">
+                    Find Matches
+                </button>
+            </form>
+        </header>
+
+        <section class="my-matches" aria-labelledby="incoming-matches-heading">
+            <h2 id="incoming-matches-heading">Incoming Requests</h2>
+
+            <p id="incoming-match-status" role="status"></p>
+
+            <p id="no-incoming-matches"<% if (incomingMatches.length > 0) { %> hidden<% } %>>
+                You have no incoming requests to respond to.
+            </p>
+
+            <div class="grid match-list" id="incoming-matches">
+                <% incomingMatches.forEach(match => { %>
+                    <%- include('card', { match }) %>
+                <% }) %>
+            </div>
+        </section>
+
+        <p id="match-suggestions-status" role="status"></p>
+
+        <section
+            id="match-suggestions-results"
+            aria-labelledby="suggestions-heading"
+            hidden
+        >
+            <h2 id="suggestions-heading">Suggested Partners</h2>
+            <div class="grid match-list" id="match-suggestions-cards"></div>
+        </section>
+
+        <section class="my-matches" aria-labelledby="my-matches-heading">
+            <div class="matches-section-header">
+                <h2 id="my-matches-heading">My Matches</h2>
+
+                <a href="/sessions" class="button match-button--secondary">
+                    View sessions
+                </a>
+            </div>
+
+            <p id="no-existing-matches"<% if (otherMatches.length > 0) { %> hidden<% } %>>
+                No other matches yet.
+            </p>
+
+            <div class="grid match-list" id="existing-matches">
+                <% otherMatches.forEach(match => { %>
+                    <%- include('card', { match }) %>
+                <% }) %>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/match-suggestions.js" defer></script>
+    <script src="/js/match-actions.js" defer></script>
+</body>
+</html>

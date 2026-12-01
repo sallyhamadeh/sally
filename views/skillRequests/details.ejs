@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Request Details - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/skill-requests' }) %>
+
+    <main class="container">
+        <h1>Skill Request Details</h1>
+
+        <div class="card">
+            <h2>Request #<%= skillRequest.request_id %></h2>
+
+            <p>
+                <strong>User ID:</strong>
+                <%= skillRequest.user_id %>
+            </p>
+
+            <p>
+                <strong>Skill ID:</strong>
+                <%= skillRequest.skill_id %>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span
+                    id="skill-request-status"
+                    class="status-badge"
+                    data-status="<%= skillRequest.status %>"
+                ><%= skillRequest.status %></span>
+            </p>
+
+            <p>
+                <strong>Created At:</strong>
+                <%= skillRequest.created_at %>
+            </p>
+
+            <div class="card-footer">
+                <a href="/skill-requests" class="button">Back to Skill Requests</a>
+
+                <% if (canCancel) { %>
+                    <button
+                        type="button"
+                        id="cancel-skill-request"
+                        class="button button--danger"
+                        data-cancel-url="/api/skill-requests/<%= skillRequest.request_id %>/cancel"
+                    >Cancel Request</button>
+                <% } %>
+            </div>
+
+            <% if (canCancel) { %>
+                <p id="skill-request-action-message" role="status" hidden></p>
+            <% } %>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <% if (canCancel) { %>
+        <script src="/js/skill-request-actions.js" defer></script>
+    <% } %>
+</body>
+</html>

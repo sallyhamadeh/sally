@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/users' }) %>
+
+    <main class="container">
+        <h1>All Users</h1>
+
+        <p>View and manage users registered on the Skill Swap Platform.</p>
+
+        <a href="/users/new" class="button">Add New User</a>
+
+        <% if (users.length === 0) { %>
+            <p>No users found.</p>
+            <p>Add a user to get started with the platform.</p>
+        <% } else { %>
+            <div class="grid">
+                <% users.forEach(user => { %>
+                    <div class="card">
+                        <h2><%= user.name %></h2>
+
+                        <p>
+                            <strong>Email:</strong>
+                            <%= user.email %>
+                        </p>
+
+                        <p>
+                            <a href="/users/<%= user.user_id %>">
+                                View Details
+                            </a>
+                        </p>
+
+                        <p>
+                            <a href="/user-skills/<%= user.user_id %>">
+                                View Skills
+                            </a>
+                        </p>
+
+                        <% if (Number(user.user_id) === Number(currentUserId)) { %>
+                            <p>
+                                <a href="/users/<%= user.user_id %>/edit">Edit User</a>
+                            </p>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

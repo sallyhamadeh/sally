@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Skill Swap</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/form-validation.js" defer></script>
+    <script src="/js/login.js" defer></script>
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-panel" aria-labelledby="signup-heading">
+            <div class="login-card">
+                <p class="login-wordmark">Skill Swap</p>
+                <h1 id="signup-heading">Create Your Account</h1>
+
+                <form action="/signup" method="POST" class="form login-form" data-validate>
+                    <% if (error) { %>
+                        <p class="error" role="alert"><%= error %></p>
+                    <% } %>
+
+                    <div class="login-field">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" autocomplete="name"
+                            value="<%= name %>" maxlength="100" required>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email"
+                            value="<%= email %>" maxlength="150" required>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password"
+                            autocomplete="new-password" minlength="12" maxlength="128"
+                            aria-describedby="signup-password-hint" required>
+                        <p id="signup-password-hint" data-password-hint hidden>Use at least 12 characters.</p>
+                        <label class="login-password-toggle" hidden>
+                            <input type="checkbox" aria-controls="password">
+                            <span>Show Password</span>
+                        </label>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input id="confirm_password" name="confirm_password" type="password"
+                            autocomplete="new-password" maxlength="128" required>
+                        <label class="login-password-toggle" hidden>
+                            <input type="checkbox" aria-controls="confirm_password">
+                            <span>Show Password Confirmation</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="button login-submit">Sign Up</button>
+                </form>
+
+                <p class="login-alternate">
+                    <span>Already have an account?</span>
+                    <a href="/login" class="button button--secondary">Log In</a>
+                </p>
+            </div>
+        </section>
+
+        <div class="login-photo">
+            <img src="/images/skillswap-students.png" alt="">
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Skill - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/skills' }) %>
+
+    <main class="container">
+        <h1>Edit Skill</h1>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/skills/<%= skill.skill_id %>/edit" method="POST" class="form">
+            <label for="name">Skill Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="<%= skill.name || '' %>"
+                maxlength="80"
+                required
+            >
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                rows="4"
+            ><%= skill.description || '' %></textarea>
+
+            <button type="submit">Save Changes</button>
+            <a href="/skills/<%= skill.skill_id %>" class="button">Cancel</a>
+        </form>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

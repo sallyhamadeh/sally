@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/nav', { currentPage: '' }) %>
+
+    <main class="container">
+        <h1>Something went wrong</h1>
+
+        <p class="error">
+            <strong>Error <%= status %>:</strong>
+            <%= message %>
+        </p>
+
+        <p>
+            <a href="javascript:history.back()" class="button">Go Back</a>
+            <a href="/" class="button">Home</a>
+        </p>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

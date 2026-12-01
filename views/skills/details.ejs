@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Details - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/skills' }) %>
+
+    <main class="container">
+        <h1>Skill Details</h1>
+
+        <div class="card">
+            <h2><%= skill.name %></h2>
+
+            <p><strong>Skill ID:</strong> <%= skill.skill_id %></p>
+
+            <p>
+                <strong>Description:</strong>
+                <%= skill.description || 'No description available.' %>
+            </p>
+
+            <div class="home-links">
+                <% if (isCreator) { %>
+                    <a href="/skills/<%= skill.skill_id %>/edit" class="button">Edit Skill</a>
+                    <form
+                        action="/skills/<%= skill.skill_id %>/delete"
+                        method="POST"
+                        onsubmit="return confirm('Permanently delete this skill from the catalog?');"
+                    >
+                        <button type="submit" class="button button--danger">Delete Skill</button>
+                    </form>
+                <% } %>
+
+                <a href="/skills" class="button">Back to Skills</a>
+            </div>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

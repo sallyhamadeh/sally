@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/reviews' }) %>
+
+    <main class="container">
+        <h1>Reviews</h1>
+
+        <p>View feedback from your completed skill-swap sessions.</p>
+
+        <a href="/reviews/new" class="button">Add Review</a>
+
+        <% if (reviews.length === 0) { %>
+            <p>None of your sessions have reviews yet.</p>
+        <% } else { %>
+            <div class="grid">
+                <% reviews.forEach(review => { %>
+                    <div class="card">
+                        <h2>Review #<%= review.review_id %></h2>
+
+                        <p>
+                            <strong>Session:</strong>
+                            #<%= review.session_id %>
+                        </p>
+
+                        <p>
+                            <strong>Reviewer:</strong>
+                            User #<%= review.reviewer_id %>
+                        </p>
+
+                        <p>
+                            <strong>Rating:</strong>
+                            <%= review.rating %> / 5
+                        </p>
+
+                        <p>
+                            <strong>Comment:</strong>
+                            <%= review.comment || 'No comment provided.' %>
+                        </p>
+
+                        <a href="/reviews/<%= review.review_id %>">
+                            View Details
+                        </a>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

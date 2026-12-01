@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User - Skill Swap Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/nav', { currentPage: '/users' }) %>
+
+    <main class="container">
+        <h1>Edit User</h1>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/users/<%= user.user_id %>/edit" method="POST" class="form">
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="<%= user.name || '' %>"
+                required
+                maxlength="100"
+            >
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="<%= user.email || '' %>"
+                required
+                maxlength="150"
+            >
+
+            <button type="submit">Save Changes</button>
+            <a href="/users/<%= user.user_id %>" class="button">Cancel</a>
+        </form>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>
