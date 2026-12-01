@@ -11,7 +11,9 @@
     <%- include('../partials/nav', { currentPage: '/skill-requests' }) %>
 
     <main class="container">
-        <h1>Create a Skill Request</h1>
+        <header class="page-heading page-heading--form">
+            <h1>Create a Skill Request</h1>
+        </header>
 
         <p>Choose the skill you want to learn.</p>
 
@@ -20,7 +22,7 @@
 
             <p><a href="/skill-requests">Back to Skill Requests</a></p>
         <% } else { %>
-            <form action="/skill-requests" method="POST" class="form">
+            <form action="/skill-requests" method="POST" class="form content-form">
                 <label for="skill_id">Skill Requested</label>
 
                 <select id="skill_id" name="skill_id" required>

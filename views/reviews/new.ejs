@@ -10,14 +10,16 @@
     <%- include('../partials/nav', { currentPage: '/reviews' }) %>
 
     <main class="container">
-        <h1>Write a Review</h1>
+        <header class="page-heading page-heading--form">
+            <h1>Write a Review</h1>
+        </header>
         <p>Share your feedback about a completed skill-swap session.</p>
 
         <% if (completedSessions.length === 0) { %>
             <p>You don’t have any completed sessions to review yet.</p>
             <a href="/reviews">Back to Reviews</a>
         <% } else { %>
-            <form action="/reviews" method="POST" class="form" data-validate>
+            <form action="/reviews" method="POST" class="form content-form" data-validate>
                 <label for="session_id">Completed Session</label>
                 <select id="session_id" name="session_id" required>
                     <option value="">Select a completed session</option>

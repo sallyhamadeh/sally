@@ -10,13 +10,15 @@
     <%- include('../partials/nav', { currentPage: '/users' }) %>
 
     <main class="container">
-        <h1>Add New User</h1>
+        <header class="page-heading page-heading--form">
+            <h1>Add New User</h1>
+        </header>
 
         <% if (typeof error !== 'undefined' && error) { %>
             <p class="error"><%= error %></p>
         <% } %>
 
-        <form action="/users" method="POST" class="form">
+        <form action="/users" method="POST" class="form content-form">
             <label for="name">Full Name</label>
             <input
                 type="text"
@@ -38,7 +40,7 @@
             >
 
             <button type="submit">Create User</button>
-            <a href="/users" class="button">Cancel</a>
+            <a href="/users" class="button button--secondary">Cancel</a>
         </form>
     </main>
 

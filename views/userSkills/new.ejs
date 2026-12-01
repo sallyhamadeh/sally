@@ -11,12 +11,14 @@
     <%- include('../partials/nav', { currentPage: '/user-skills' }) %>
 
     <main class="container">
-        <h1>Add an Offered Skill</h1>
+        <header class="page-heading page-heading--form">
+            <h1>Add an Offered Skill</h1>
+        </header>
 
         <% if (skills.length === 0) { %>
             <p>A skill must be available before you can add it to your profile.</p>
         <% } else { %>
-            <form action="/user-skills" method="POST" class="form">
+            <form action="/user-skills" method="POST" class="form content-form">
                 <label for="skill_id">Skill</label>
                 <select id="skill_id" name="skill_id" required>
                     <option value="">Select a skill</option>

@@ -10,13 +10,15 @@
     <%- include('../partials/nav', { currentPage: '/skills' }) %>
 
     <main class="container">
-        <h1>Edit Skill</h1>
+        <header class="page-heading page-heading--form">
+            <h1>Edit Skill</h1>
+        </header>
 
         <% if (typeof error !== 'undefined' && error) { %>
             <p class="error"><%= error %></p>
         <% } %>
 
-        <form action="/skills/<%= skill.skill_id %>/edit" method="POST" class="form">
+        <form action="/skills/<%= skill.skill_id %>/edit" method="POST" class="form content-form">
             <label for="name">Skill Name</label>
             <input
                 type="text"
@@ -35,7 +37,7 @@
             ><%= skill.description || '' %></textarea>
 
             <button type="submit">Save Changes</button>
-            <a href="/skills/<%= skill.skill_id %>" class="button">Cancel</a>
+            <a href="/skills/<%= skill.skill_id %>" class="button button--secondary">Cancel</a>
         </form>
     </main>
 

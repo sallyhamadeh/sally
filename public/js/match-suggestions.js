@@ -45,22 +45,8 @@ if (form) {
                 const card = document.createElement('article');
                 card.className = 'card match-card';
 
-                const name = document.createElement('h3');
-                name.textContent = suggestion.partner_name;
-
-                const learning = document.createElement('p');
-                learning.className = 'match-skill';
-
-                const learningLabel = document.createElement('strong');
-                learningLabel.textContent = 'You Learn:';
-                learning.append(learningLabel, ` ${suggestion.requested_skill_name}`);
-
-                const teaching = document.createElement('p');
-                teaching.className = 'match-skill';
-
-                const teachingLabel = document.createElement('strong');
-                teachingLabel.textContent = 'You Teach:';
-                teaching.append(teachingLabel, ` ${suggestion.offered_skill_name}`);
+                const header = createMatchCardHeading(suggestion.partner_name);
+                const panels = createMatchSkillPanels(suggestion.requested_skill_name, suggestion.offered_skill_name);
 
                 const sendForm = document.createElement('form');
                 sendForm.dataset.matchAction = 'send';
@@ -80,7 +66,7 @@ if (form) {
                 sendStatus.setAttribute('role', 'status');
 
                 sendForm.append(sendButton, sendStatus);
-                card.append(name, learning, teaching, sendForm);
+                card.append(header, panels, sendForm);
                 cards.append(card);
             }
 

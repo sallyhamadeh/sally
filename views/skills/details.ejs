@@ -10,9 +10,11 @@
     <%- include('../partials/nav', { currentPage: '/skills' }) %>
 
     <main class="container">
-        <h1>Skill Details</h1>
+        <header class="page-heading page-heading--detail">
+            <h1>Skill Details</h1>
+        </header>
 
-        <div class="card">
+        <div class="card content-detail">
             <h2><%= skill.name %></h2>
 
             <p><strong>Skill ID:</strong> <%= skill.skill_id %></p>

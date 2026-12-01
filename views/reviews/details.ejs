@@ -9,20 +9,22 @@
 <body>
     <%- include('../partials/nav', { currentPage: '/reviews' }) %>
 
-    <div class="container">
-        <h1>Review Details</h1>
+    <main class="container">
+        <header class="page-heading page-heading--detail">
+            <h1>Review Details</h1>
+        </header>
 
-        <div class="card">
+        <div class="card content-detail">
             <p><strong>Review ID:</strong> <%= review.review_id %></p>
             <p><strong>Session ID:</strong> <%= review.session_id %></p>
             <p><strong>Reviewer ID:</strong> <%= review.reviewer_id %></p>
-            <p><strong>Rating:</strong> <%= review.rating %>/5</p>
+            <p><strong>Rating:</strong> <span class="rating-badge"><span aria-hidden="true">&#9733;</span> <%= review.rating %> / 5</span></p>
             <p><strong>Comment:</strong> <%= review.comment || 'No comment provided.' %></p>
             <p><strong>Created At:</strong> <%= review.created_at %></p>
 
             <a href="/reviews" class="button">Back to Reviews</a>
         </div>
-    </div>
+    </main>
 
     <%- include('../partials/footer') %>
 </body>

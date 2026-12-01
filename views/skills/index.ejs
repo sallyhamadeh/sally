@@ -10,19 +10,20 @@
     <%- include('../partials/nav', { currentPage: '/skills' }) %>
 
     <main class="container">
-        <h1>Available Skills</h1>
-
-        <p>
-            Explore the skills users can offer and learn through the Skill Swap Platform.
-        </p>
-
-        <a href="/skills/new" class="button">Add New Skill</a>
+        <header class="page-heading page-heading--catalog with-photo">
+            <div>
+                <h1>Available Skills</h1>
+                <p>Explore what students can teach and find a skill you’d like to learn.</p>
+            </div>
+            <a href="/skills/new" class="button">Add New Skill <span aria-hidden="true">&rarr;</span></a>
+            <img class="page-heading-photo" src="/images/skillswap-students.png" alt="" decoding="async">
+        </header>
 
         <% if (skills.length === 0) { %>
             <p>No skills found.</p>
             <p>Add a skill to get started with skill swapping.</p>
         <% } else { %>
-            <div class="grid">
+            <div class="grid content-grid">
                 <% skills.forEach(skill => { %>
                     <div class="card">
                         <h2><%= skill.name %></h2>
@@ -33,7 +34,7 @@
                         </p>
 
                         <p>
-                            <a href="/skills/<%= skill.skill_id %>">
+                            <a href="/skills/<%= skill.skill_id %>" class="button button--secondary">
                                 View Details
                             </a>
                         </p>

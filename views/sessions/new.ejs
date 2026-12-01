@@ -10,7 +10,9 @@
     <%- include('../partials/nav', { currentPage: '/sessions' }) %>
 
     <main class="container">
-        <h1>Schedule a Skill-Swap Session</h1>
+        <header class="page-heading page-heading--form">
+            <h1>Schedule a Skill-Swap Session</h1>
+        </header>
 
         <p>Choose an accepted match and select a date and time for the session.</p>
 
@@ -24,7 +26,7 @@
             <br>
             <a href="/sessions">Back to Sessions</a>
         <% } else { %>
-            <form action="/sessions" method="POST" class="form" data-validate>
+            <form action="/sessions" method="POST" class="form content-form" data-validate>
                 <label for="match_id">Accepted Match</label>
                 <select id="match_id" name="match_id" required>
                     <option value="">Select an accepted match</option>

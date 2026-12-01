@@ -4,49 +4,81 @@ function setMatchBadgeStatus(badge, status) {
     badge.dataset.status = status;
 }
 
-// Builds a skill line with a bold label (label string, skillName string) → paragraph element.
-function createMatchSkillLine(label, skillName) {
-    const line = document.createElement('p');
-    line.className = 'match-skill';
+// Builds the name, initial, and optional direction for a match card.
+function createMatchCardHeading(partnerName, directionText) {
+    const header = document.createElement('div');
+    header.className = 'match-card-header';
 
-    const labelText = document.createElement('strong');
-    labelText.textContent = label;
-    line.append(labelText, ` ${skillName}`);
+    const avatar = document.createElement('span');
+    avatar.className = 'match-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = Array.from(partnerName.trim())[0]?.toUpperCase() || '?';
 
-    return line;
+    const person = document.createElement('div');
+    person.className = 'match-card-person';
+    const heading = document.createElement('h3');
+    heading.textContent = partnerName;
+    person.append(heading);
+
+    if (directionText) {
+        const direction = document.createElement('p');
+        direction.className = 'match-direction';
+        direction.textContent = directionText;
+        person.append(direction);
+    }
+
+    header.append(avatar, person);
+    return header;
 }
 
-// Adds a newly sent match to the top of My matches (match object, cardDetails DOMStringMap) → void.
+// Builds the mint learning and teaching panels for a match card.
+function createMatchSkillPanels(learningSkillName, teachingSkillName) {
+    const panels = document.createElement('dl');
+    panels.className = 'match-skill-panels';
+
+    for (const [label, skillName] of [
+        ['You Learn', learningSkillName],
+        ['You Teach', teachingSkillName]
+    ]) {
+        const panel = document.createElement('div');
+        panel.className = 'match-skill';
+        const term = document.createElement('dt');
+        term.textContent = label;
+        const name = document.createElement('dd');
+        name.textContent = skillName;
+        panel.append(term, name);
+        panels.append(panel);
+    }
+
+    return panels;
+}
+
+// Adds a newly sent match to the top of My Matches.
 function showSentMatch(match, cardDetails) {
     const card = document.createElement('article');
     card.className = 'card match-card';
     card.dataset.matchCard = '';
 
-    const header = document.createElement('div');
-    header.className = 'match-card-header';
-
-    const heading = document.createElement('h3');
-    heading.textContent = cardDetails.partnerName;
-
+    const header = createMatchCardHeading(cardDetails.partnerName, 'Sent by You');
     const badge = document.createElement('span');
     badge.className = 'match-status-badge';
     badge.dataset.matchStatus = '';
     setMatchBadgeStatus(badge, match.status);
+    header.append(badge);
 
-    const learning = createMatchSkillLine('You Learn:', cardDetails.learningSkillName);
-    const teaching = createMatchSkillLine('You Teach:', cardDetails.teachingSkillName);
-
-    const direction = document.createElement('p');
-    direction.className = 'match-direction';
-    direction.textContent = 'Sent by You';
-
+    const panels = createMatchSkillPanels(cardDetails.learningSkillName, cardDetails.teachingSkillName);
+    const actions = document.createElement('div');
+    actions.className = 'match-card-actions';
     const details = document.createElement('a');
-    details.className = 'match-details-link';
+    details.className = 'button match-button--secondary match-details-link';
     details.href = `/matches/${encodeURIComponent(match.match_id)}`;
     details.textContent = 'View Details';
-
-    header.append(heading, badge);
-    card.append(header, learning, teaching, direction, details);
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+    details.append(arrow);
+    actions.append(details);
+    card.append(header, panels, actions);
 
     document.querySelector('#existing-matches').prepend(card);
     document.querySelector('#no-existing-matches').hidden = true;

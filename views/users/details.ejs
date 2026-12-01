@@ -10,9 +10,11 @@
     <%- include('../partials/nav', { currentPage: '/users' }) %>
 
     <main class="container">
-        <h1>User Details</h1>
+        <header class="page-heading page-heading--detail">
+            <h1>User Details</h1>
+        </header>
 
-        <div class="card">
+        <div class="card content-detail">
             <h2><%= user.name %></h2>
 
             <p><strong>User ID:</strong> <%= user.user_id %></p>

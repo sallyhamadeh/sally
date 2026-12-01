@@ -10,17 +10,19 @@
     <%- include('../partials/nav', { currentPage: '/users' }) %>
 
     <main class="container">
-        <h1>All Users</h1>
-
-        <p>View and manage users registered on the Skill Swap Platform.</p>
-
-        <a href="/users/new" class="button">Add New User</a>
+        <header class="page-heading page-heading--catalog">
+            <div>
+                <h1>All Users</h1>
+                <p>Browse students and see what they can teach.</p>
+            </div>
+            <a href="/users/new" class="button">Add New User <span aria-hidden="true">&rarr;</span></a>
+        </header>
 
         <% if (users.length === 0) { %>
             <p>No users found.</p>
             <p>Add a user to get started with the platform.</p>
         <% } else { %>
-            <div class="grid">
+            <div class="grid content-grid">
                 <% users.forEach(user => { %>
                     <div class="card">
                         <h2><%= user.name %></h2>
@@ -31,7 +33,7 @@
                         </p>
 
                         <p>
-                            <a href="/users/<%= user.user_id %>">
+                            <a href="/users/<%= user.user_id %>" class="button button--secondary">
                                 View Details
                             </a>
                         </p>

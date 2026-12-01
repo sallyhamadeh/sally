@@ -11,7 +11,9 @@
     <%- include('../partials/nav', { currentPage: '/user-skills' }) %>
 
     <main class="container">
-        <h1><%= user.name %>'s Skills</h1>
+        <header class="page-heading page-heading--detail">
+            <h1><%= user.name %>'s Skills</h1>
+        </header>
 
         <p>Email: <%= user.email %></p>
 
@@ -24,14 +26,14 @@
         </p>
 
         <% if (userSkills.length > 0) { %>
-            <div class="grid">
+            <div class="grid content-grid">
                 <% userSkills.forEach(userSkill => { %>
                     <div class="card">
                         <h2>
                             <%= (skills.find(skill => Number(skill.skill_id) === Number(userSkill.skill_id)) || {}).name || 'Unknown Skill' %>
                         </h2>
 
-                        <p>Level: <%= userSkill.level %></p>
+                        <p>Level: <span class="skill-level"><%= userSkill.level %></span></p>
 
                         <% if (isOwnProfile) { %>
                             <form

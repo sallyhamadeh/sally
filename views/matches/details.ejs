@@ -10,7 +10,9 @@
     <%- include('../partials/nav', { currentPage: '/matches' }) %>
 
     <main class="container matches-page">
-        <h1>Match Details</h1>
+        <header class="page-heading page-heading--detail">
+            <h1>Match Details</h1>
+        </header>
 
         <section class="card match-search" aria-labelledby="match-heading">
             <div class="match-card-header">
@@ -40,9 +42,9 @@
                     ]; %>
 
                     <% for (const search of bookSearches) { %>
-                        <section class="card" data-book-search aria-labelledby="prepare-<%= search.role %>">
+                        <section class="card preparation-card" data-book-search aria-labelledby="prepare-<%= search.role %>">
                             <h3 id="prepare-<%= search.role %>"><%= search.heading %></h3>
-                            <p><%= search.skillName %></p>
+                            <p class="preparation-skill"><%= search.skillName %></p>
 
                             <% if (search.role === 'teach' && preparation.partnerLearningGoal) { %>
                                 <p><strong>What Your Partner Wants to Work On</strong></p>

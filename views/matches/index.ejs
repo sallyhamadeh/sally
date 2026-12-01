@@ -9,13 +9,16 @@
 <body>
     <%- include('../partials/nav', { currentPage: '/matches' }) %>
 
-    <main class="container matches-page">
+    <main class="container matches-page matches-list-page">
         <header class="matches-section-header match-page-header">
-            <h1>Matches</h1>
+            <div>
+                <h1>Matches</h1>
+                <p>Find a partner and see what you’ll teach and learn together.</p>
+            </div>
 
             <form id="find-matches-form" class="form match-search-form">
                 <button type="submit" class="button match-button--primary">
-                    Find Matches
+                    Find Matches <span aria-hidden="true">&rarr;</span>
                 </button>
             </form>
         </header>
@@ -69,7 +72,7 @@
     </main>
 
     <%- include('../partials/footer') %>
-    <script src="/js/match-suggestions.js" defer></script>
     <script src="/js/match-actions.js" defer></script>
+    <script src="/js/match-suggestions.js" defer></script>
 </body>
 </html>

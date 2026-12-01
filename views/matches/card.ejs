@@ -1,47 +1,30 @@
 <article class="card match-card" data-match-card>
     <div class="match-card-header">
-        <h3><%= match.partnerName %></h3>
-
-        <span
-            class="match-status-badge"
-            data-match-status
-            data-status="<%= match.status %>"
-        ><%= match.status %></span>
+        <span class="match-avatar" aria-hidden="true"><%= Array.from((match.partnerName || '').trim())[0]?.toUpperCase() || '?' %></span>
+        <div class="match-card-person">
+            <h3><%= match.partnerName %></h3>
+            <p class="match-direction"><%= match.isOutgoing ? 'Sent by You' : 'Received by You' %></p>
+        </div>
+        <span class="match-status-badge" data-match-status data-status="<%= match.status %>"><%= match.status %></span>
     </div>
 
-    <p class="match-skill">
-        <strong>You Learn:</strong> <%= match.learningSkillName %>
-    </p>
+    <dl class="match-skill-panels">
+        <div class="match-skill"><dt>You Learn</dt><dd><%= match.learningSkillName %></dd></div>
+        <div class="match-skill"><dt>You Teach</dt><dd><%= match.teachingSkillName %></dd></div>
+    </dl>
 
-    <p class="match-skill">
-        <strong>You Teach:</strong> <%= match.teachingSkillName %>
-    </p>
-
-    <p class="match-direction">
-        <%= match.isOutgoing ? 'Sent by You' : 'Received by You' %>
-    </p>
-
-    <a href="/matches/<%= match.matchId %>" class="match-details-link">
-        View Details
-    </a>
-
-    <% if (match.needsResponse) { %>
-        <form
-            class="match-response-form"
-            data-match-action="respond"
-            data-match-id="<%= match.matchId %>"
-        >
-            <div class="match-response-buttons">
-                <button type="submit" value="accept" class="button match-button--accept">
-                    Accept Match
-                </button>
-
-                <button type="submit" value="reject" class="button match-button--reject">
-                    Reject Match
-                </button>
-            </div>
-
-            <p data-action-status role="status"></p>
-        </form>
-    <% } %>
+    <div class="match-card-actions">
+        <% if (match.needsResponse) { %>
+            <form class="match-response-form" data-match-action="respond" data-match-id="<%= match.matchId %>">
+                <div class="match-response-buttons">
+                    <button type="submit" value="accept" class="button">Accept Match</button>
+                    <button type="submit" value="reject" class="button match-button--reject">Reject Match</button>
+                </div>
+                <p data-action-status role="status"></p>
+            </form>
+        <% } %>
+        <a href="/matches/<%= match.matchId %>" class="button match-button--secondary match-details-link">
+            View Details <span aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
 </article>

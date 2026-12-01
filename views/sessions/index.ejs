@@ -10,16 +10,18 @@
     <%- include('../partials/nav', { currentPage: '/sessions' }) %>
 
     <main class="container">
-        <h1>Sessions</h1>
-
-        <p>View and manage your skill-swap sessions.</p>
-
-        <a href="/sessions/new" class="button">Add Session</a>
+        <header class="page-heading page-heading--catalog">
+            <div>
+                <h1>Sessions</h1>
+                <p>View and manage your scheduled and completed swaps.</p>
+            </div>
+            <a href="/sessions/new" class="button">Schedule a Session <span aria-hidden="true">&rarr;</span></a>
+        </header>
 
         <% if (sessions.length === 0) { %>
             <p>You don’t have any sessions yet.</p>
         <% } else { %>
-            <div class="grid">
+            <div class="grid content-grid">
                 <% sessions.forEach(session => { %>
                     <div class="card">
                         <h2>Session #<%= session.session_id %></h2>
@@ -36,7 +38,7 @@
 
                         <p>
                             <strong>Status:</strong>
-                            <%= session.status %>
+                            <span class="status-badge" data-status="<%= session.status %>"><%= session.status %></span>
                         </p>
 
                         <p>
@@ -44,7 +46,7 @@
                             <%= session.notes || 'No notes provided.' %>
                         </p>
 
-                        <a href="/sessions/<%= session.session_id %>">
+                        <a href="/sessions/<%= session.session_id %>" class="button button--secondary">
                             View Details
                         </a>
                     </div>

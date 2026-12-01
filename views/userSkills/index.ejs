@@ -10,18 +10,18 @@
     <%- include('../partials/nav', { currentPage: '/user-skills' }) %>
 
     <main class="container">
-        <h1>User Skills</h1>
-
-        <p>
-            View the skills users offer and their current experience levels.
-        </p>
-
-        <a href="/user-skills/new" class="button">Add My Skill</a>
+        <header class="page-heading page-heading--catalog">
+            <div>
+                <h1>User Skills</h1>
+                <p>See what students offer and how much experience they have.</p>
+            </div>
+            <a href="/user-skills/new" class="button">Offer a Skill <span aria-hidden="true">&rarr;</span></a>
+        </header>
         <p id="offered-skill-action-message" role="status" hidden></p>
         <p id="offered-skills-empty" <% if (userSkills.length > 0) { %>hidden<% } %>>No user skills found.</p>
 
         <% if (userSkills.length > 0) { %>
-            <div class="grid">
+            <div class="grid content-grid">
                 <% userSkills.forEach(userSkill => { %>
                     <div class="card">
                         <h2>
@@ -39,7 +39,7 @@
 
                         <p>
                             <strong>Level:</strong>
-                            <%= userSkill.level %>
+                            <span class="skill-level"><%= userSkill.level %></span>
                         </p>
 
                         <p>
